@@ -1,0 +1,448 @@
+/* ==========================================================================
+   NUESTRO PEQUEÑO ÁLBUM DE RECUERDOS — hoja de estilos
+   Paleta: verde bosque, burdeos, crema, dorado.
+   Para personalizar colores, cambia las variables en :root.
+   ========================================================================== */
+
+:root {
+  --verde-bosque:      #16332a;
+  --verde-bosque-2:     #1f4436;
+  --burdeos:            #6e2338;
+  --burdeos-suave:      #8a3348;
+  --crema:              #f6efe1;
+  --crema-2:            #efe4cf;
+  --dorado:             #c9a24b;
+  --dorado-suave:       #e4cf9a;
+  --texto-oscuro:       #241d17;
+  --texto-claro:        #f6efe1;
+  --sombra-papel:       0 10px 30px rgba(20, 15, 5, 0.25);
+
+  --fuente-titulo: 'Cormorant Garamond', 'Georgia', serif;
+  --fuente-texto:  'Mulish', 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--verde-bosque);
+  color: var(--texto-claro);
+  font-family: var(--fuente-texto);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: var(--fuente-titulo); margin: 0; font-weight: 600; }
+
+button { font-family: var(--fuente-texto); cursor: pointer; }
+
+img { max-width: 100%; display: block; }
+
+/* ---------- Nieve de fondo ---------- */
+#nieve {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.6;
+}
+
+/* ---------- Pantallas (portada / álbum / cierre) ---------- */
+.pantalla {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+}
+
+.pantalla--activa {
+  display: flex;
+  animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pantalla--activa { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* ==========================================================================
+   PORTADA
+   ========================================================================== */
+#portada {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201,162,75,0.10), transparent 60%),
+    linear-gradient(180deg, var(--verde-bosque) 0%, #0f241d 100%);
+  padding: 8vh 6vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.portada__eyebrow {
+  letter-spacing: 0.04em;
+  color: var(--dorado-suave);
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.portada__titulo {
+  font-size: clamp(2.3rem, 6vw, 4.2rem);
+  color: var(--crema);
+  line-height: 1.1;
+  max-width: 16ch;
+  margin: 0 auto 1rem;
+}
+
+.portada__subtitulo {
+  font-size: 1.15rem;
+  color: var(--crema-2);
+  max-width: 42ch;
+  margin: 0 auto 2.6rem;
+  font-weight: 300;
+}
+
+.portada__decoracion {
+  position: absolute;
+  font-size: 3rem;
+  color: var(--dorado);
+  opacity: 0.35;
+  z-index: 1;
+}
+.portada__decoracion--izq { top: 12%; left: 8%; }
+.portada__decoracion--der { bottom: 15%; right: 9%; font-size: 2rem; }
+
+.portada__ramas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.25));
+  pointer-events: none;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  padding: 0.85rem 2.1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.boton--principal {
+  background: linear-gradient(135deg, var(--dorado), #a9843a);
+  color: var(--texto-oscuro);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(201,162,75,0.35);
+}
+.boton--principal:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(201,162,75,0.45); }
+
+.boton--secundaria {
+  background: rgba(246,239,225,0.08);
+  color: var(--crema);
+  border: 1px solid rgba(246,239,225,0.35);
+}
+.boton--secundaria:hover { background: rgba(246,239,225,0.16); }
+.boton--secundaria:disabled { opacity: 0.35; cursor: default; }
+
+.boton--texto {
+  background: none;
+  color: var(--dorado-suave);
+  padding: 0.5rem 0.8rem;
+  font-size: 0.95rem;
+}
+.boton--texto:hover { color: var(--crema); }
+
+/* ==========================================================================
+   ÁLBUM
+   ========================================================================== */
+#album { background: var(--crema); color: var(--texto-oscuro); }
+
+.album__cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--crema);
+  border-bottom: 1px solid rgba(110,35,56,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.6rem;
+  flex-wrap: wrap;
+}
+
+.album__nav {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.album__nav button {
+  background: none;
+  border: 1px solid rgba(110,35,56,0.25);
+  color: var(--burdeos);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.album__nav button.activo {
+  background: var(--burdeos);
+  color: var(--crema);
+  border-color: var(--burdeos);
+}
+
+.album__progreso {
+  width: 100%;
+  order: 3;
+  height: 3px;
+  background: rgba(110,35,56,0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.album__progreso-barra {
+  height: 100%;
+  width: 20%;
+  background: var(--dorado);
+  transition: width 0.4s ease;
+}
+
+.album__anios { padding: 2.4rem 6vw 1rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+.anio {
+  display: none;
+}
+.anio.anio--activo {
+  display: block;
+  animation: aparecer 0.6s ease;
+}
+
+.anio__cabecera { text-align: center; margin-bottom: 2.2rem; }
+
+.anio__numero {
+  color: var(--burdeos-suave);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.anio__titulo {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  color: var(--burdeos);
+  margin: 0.2rem 0 0.7rem;
+}
+
+.anio__descripcion {
+  max-width: 55ch;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #4a3b2e;
+}
+
+.anio__frase {
+  text-align: center;
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--burdeos-suave);
+  max-width: 40ch;
+  margin: 2.6rem auto 1rem;
+}
+
+/* ---------- Cuadrícula de fotos ---------- */
+.anio__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-top: 1.6rem;
+}
+.anio__fotos .foto:nth-child(1) { grid-column: span 2; }
+.anio__fotos .foto:nth-child(4) { grid-column: span 2; }
+
+.foto {
+  position: relative;
+  background: #fff;
+  padding: 0.6rem 0.6rem 1.6rem;
+  border-radius: 3px;
+  box-shadow: var(--sombra-papel);
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: none;
+  text-align: left;
+}
+.foto:nth-child(odd)  { --giro: -1.2deg; }
+.foto:nth-child(even) { --giro: 1deg; }
+
+.foto:hover, .foto:focus-visible {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 16px 36px rgba(20,15,5,0.32);
+  z-index: 2;
+}
+
+.foto__marco {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--verde-bosque-2), var(--burdeos));
+}
+
+.foto__marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto__marco.foto__marco--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.95rem;
+  color: rgba(246,239,225,0.8);
+}
+
+.foto__caption {
+  display: block;
+  font-size: 0.78rem;
+  color: #8a7a65;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* ---------- Controles inferiores del álbum ---------- */
+.album__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 1.6rem 1rem 3rem;
+  flex-wrap: wrap;
+}
+.album__indicador { color: var(--burdeos); font-weight: 600; min-width: 6ch; text-align: center; }
+
+/* ==========================================================================
+   CIERRE
+   ========================================================================== */
+#cierre {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, #0f241d, var(--verde-bosque));
+  padding: 8vh 6vw;
+}
+
+.cierre__eyebrow { color: var(--dorado-suave); letter-spacing: 0.03em; margin-bottom: 0.5rem; }
+
+.cierre__titulo {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  color: var(--crema);
+  max-width: 20ch;
+  margin: 0 auto 1.6rem;
+}
+
+.cierre__contador {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  color: var(--dorado);
+  margin-bottom: 1.8rem;
+}
+
+.cierre__mensaje {
+  max-width: 48ch;
+  margin: 0 auto 2.4rem;
+  color: var(--crema-2);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.cierre__acciones { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ==========================================================================
+   LIGHTBOX
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12,10,6,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  animation: aparecer 0.25s ease;
+}
+.lightbox[hidden] { display: none; }
+
+.lightbox__figura {
+  margin: 0;
+  max-width: min(90vw, 720px);
+  text-align: center;
+}
+.lightbox__figura img {
+  max-height: 72vh;
+  margin: 0 auto;
+  border: 6px solid var(--crema);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.lightbox__figura figcaption { margin-top: 1rem; color: var(--crema-2); }
+.lightbox__fecha { display: block; color: var(--dorado-suave); font-size: 0.85rem; margin-bottom: 0.3rem; }
+.lightbox__descripcion { font-style: italic; }
+
+.lightbox__cerrar {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.8rem;
+  background: none;
+  border: none;
+  color: var(--crema);
+  font-size: 1.4rem;
+}
+
+.lightbox__flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--crema);
+  font-size: 2.6rem;
+  padding: 0.5rem 1rem;
+}
+.lightbox__flecha--izq { left: 0.5vw; }
+.lightbox__flecha--der { right: 0.5vw; }
+.lightbox__flecha:hover { color: var(--dorado); }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 760px) {
+  .anio__fotos { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .anio__fotos .foto:nth-child(1),
+  .anio__fotos .foto:nth-child(4) { grid-column: span 2; }
+  .album__anios { padding: 2rem 5vw 1rem; }
+  .lightbox__flecha { font-size: 2rem; padding: 0.3rem 0.6rem; }
+}
+
+@media (max-width: 420px) {
+  .anio__fotos { grid-template-columns: 1fr; }
+  .anio__fotos .foto:nth-child(1),
+  .anio__fotos .foto:nth-child(4) { grid-column: span 1; }
+}

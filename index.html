@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M&N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <!-- ===================== PORTADA ===================== -->
+  <section id="portada" class="pantalla pantalla--activa">
+    <div class="portada__decoracion portada__decoracion--izq" aria-hidden="true">❄</div>
+    <div class="portada__decoracion portada__decoracion--der" aria-hidden="true">✦</div>
+    <div class="portada__contenido">
+      <p class="portada__eyebrow">5 añitos contigo</p>
+      <h1 class="portada__titulo">Un pequeño álbum nuestro con recuerdos de estos años</h1>
+      <p class="portada__subtitulo">Feliz navidad, te amo</p>
+      <button id="btn-abrir-album" class="boton boton--principal">Abrir</button>
+    </div>
+    <div class="portada__ramas portada__ramas--abajo" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================== ÁLBUM ===================== -->
+  <section id="album" class="pantalla">
+
+    <header class="album__cabecera">
+      <button id="btn-volver-portada" class="boton boton--texto" title="Volver a la portada">
+        <span aria-hidden="true">←</span> Portada
+      </button>
+
+      <nav class="album__nav" id="nav-anios" aria-label="Navegación por años"></nav>
+
+      <div class="album__progreso" aria-hidden="true">
+        <div class="album__progreso-barra" id="progreso-barra"></div>
+      </div>
+    </header>
+
+    <main id="contenedor-anios" class="album__anios"></main>
+
+    <footer class="album__controles">
+      <button id="btn-anio-anterior" class="boton boton--secundaria">‹ Año anterior</button>
+      <span id="indicador-anio" class="album__indicador"></span>
+      <button id="btn-anio-siguiente" class="boton boton--secundaria">Año siguiente ›</button>
+    </footer>
+
+  </section>
+
+  <!-- ===================== CIERRE ===================== -->
+  <section id="cierre" class="pantalla">
+    <div class="cierre__contenido">
+      <p class="cierre__eyebrow">Y seguimos escribiendo</p>
+      <h2 class="cierre__titulo">Y todavía nos quedan muchos recuerdos por vivir</h2>
+
+      <div class="cierre__contador" id="contador-tiempo" aria-live="polite"></div>
+
+      <p id="cierre-mensaje" class="cierre__mensaje"><!-- Edita este mensaje en script.js → CONFIG.mensajeFinal --></p>
+
+      <div class="cierre__acciones">
+        <button id="btn-revivir" class="boton boton--secundaria">Volver a empezar el álbum</button>
+        <button id="btn-cierre-portada" class="boton boton--texto">Volver a la portada</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="btn-cerrar-lightbox" class="lightbox__cerrar" aria-label="Cerrar">✕</button>
+    <button id="btn-lightbox-anterior" class="lightbox__flecha lightbox__flecha--izq" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox__figura">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption>
+        <span id="lightbox-fecha" class="lightbox__fecha"></span>
+        <span id="lightbox-descripcion" class="lightbox__descripcion"></span>
+      </figcaption>
+    </figure>
+    <button id="btn-lightbox-siguiente" class="lightbox__flecha lightbox__flecha--der" aria-label="Foto siguiente">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

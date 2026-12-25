@@ -1,0 +1,5 @@
+Coloca aquí las 5 fotos de este año con estos nombres exactos:
+foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg, foto5.jpg
+
+Mientras no las sustituyas, el álbum mostrará un marco de color
+en su lugar (no es un error, es el aviso de que falta la foto).
